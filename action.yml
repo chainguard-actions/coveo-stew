@@ -100,7 +100,7 @@ runs:
     - name: Target all projects in the repository
       if: inputs.run-stew == 'true' && inputs.project-name == ''
       shell: bash
-      run: echo "STEW_CI_ARGS=" >> $GITHUB_ENV
+      run: echo "STEW_CI_ARGS=" >> "$GITHUB_ENV"
 
     - name: Target specific project by name
       if: inputs.run-stew == 'true' && inputs.project-name != '' && !startsWith(inputs.project-name, '.')
